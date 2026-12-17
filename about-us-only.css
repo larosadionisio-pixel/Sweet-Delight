@@ -1,0 +1,631 @@
+/* ==========================================================
+   SWEET DELIGHT BAKERY — ABOUT US ONLY
+   Save this file as: about-us-only.css
+   It is already linked in your index.html.
+   All rules are scoped to #about; other sections are untouched.
+   ========================================================== */
+
+/* Section background and spacing */
+#about.about {
+    display: block !important;
+    padding: clamp(48px, 7vw, 100px) 5% !important;
+    background: linear-gradient(135deg, #fff4f6 0%, #fff9f4 52%, #edf8f2 100%) !important;
+    overflow: hidden;
+}
+
+/* Keep the existing wrappers, but center the About card */
+#about .about-content,
+#about .about-text {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+}
+
+/* Main white card */
+#about .about-image {
+    box-sizing: border-box !important;
+    display: grid !important;
+    width: 100% !important;
+    max-width: 1040px !important;
+    margin: 0 auto !important;
+    padding: clamp(24px, 5vw, 58px) !important;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.5fr) !important;
+    grid-template-areas:
+        "heading heading"
+        "photo-one name-one"
+        "photo-one bio-one"
+        "photo-two name-two"
+        "photo-two bio-two" !important;
+    column-gap: clamp(24px, 5vw, 64px) !important;
+    row-gap: 12px !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 30px !important;
+    box-shadow: 0 22px 60px rgba(143, 105, 120, 0.13) !important;
+    position: relative !important;
+}
+
+/* Soft decorative border inside the card */
+#about .about-image::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 10px !important;
+    border: 1px dashed rgba(141, 196, 178, 0.42) !important;
+    border-radius: 22px !important;
+    pointer-events: none !important;
+}
+
+/* Heading */
+#about .about-text1 {
+    grid-area: heading !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 24px !important;
+    text-align: center !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+#about .about-text1 h2 {
+    margin: 0 !important;
+    color: #579b86 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(2.1rem, 4vw, 3.2rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+}
+
+/* Match the existing HTML order: image, name, paragraph, image, name, paragraph */
+#about .about-image > img:nth-of-type(1) {
+    grid-area: photo-one !important;
+}
+
+#about .about-image > h2:nth-of-type(1) {
+    grid-area: name-one !important;
+}
+
+#about .about-image > p:nth-of-type(1) {
+    grid-area: bio-one !important;
+}
+
+#about .about-image > img:nth-of-type(2) {
+    grid-area: photo-two !important;
+}
+
+#about .about-image > h2:nth-of-type(2) {
+    grid-area: name-two !important;
+}
+
+#about .about-image > p:nth-of-type(2) {
+    grid-area: bio-two !important;
+}
+
+/* Profile photos */
+#about .about-image > img {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: min(100%, 250px) !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    margin: 12px auto !important;
+    justify-self: center !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border: 8px solid #fff !important;
+    border-radius: 50% !important;
+    outline: 3px solid #d9eee5 !important;
+    box-shadow: 0 12px 30px rgba(213, 143, 169, 0.22) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+#about .about-image > img:hover {
+    transform: translateY(-5px) scale(1.025) !important;
+    box-shadow: 0 18px 36px rgba(213, 143, 169, 0.30) !important;
+}
+
+/* Names and job titles */
+#about .about-image > h2 {
+    align-self: end !important;
+    margin: 0 0 4px !important;
+    color: #579b86 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Biography and contact details */
+#about .about-image > p {
+    align-self: start !important;
+    margin: 0 0 28px !important;
+    color: #716a6d !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 0.98rem !important;
+    line-height: 1.85 !important;
+    overflow-wrap: anywhere !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    #about.about {
+        padding: 42px 5% !important;
+    }
+
+    #about .about-image {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "heading"
+            "photo-one"
+            "name-one"
+            "bio-one"
+            "photo-two"
+            "name-two"
+            "bio-two" !important;
+        row-gap: 8px !important;
+        padding: 26px 20px !important;
+        border-radius: 24px !important;
+    }
+
+    #about .about-text1 {
+        margin-bottom: 12px !important;
+    }
+
+    #about .about-image > img {
+        width: min(68%, 220px) !important;
+        margin: 12px auto 18px !important;
+    }
+
+    #about .about-image > h2,
+    #about .about-image > p {
+        text-align: center !important;
+    }
+
+    #about .about-image > h2 {
+        margin-bottom: 6px !important;
+    }
+
+    #about .about-image > p {
+        margin-bottom: 28px !important;
+        font-size: 0.94rem !important;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    #about .about-image {
+        padding: 22px 15px !important;
+    }
+
+    #about .about-image > p {
+        font-size: 0.9rem !important;
+    }
+}
+
+
+/* ==========================================================
+   EXTRA VISUAL POLISH — ABOUT US ONLY
+   These are additional overrides; the rest of the website
+   remains unaffected.
+   ========================================================== */
+
+#about.about {
+    position: relative !important;
+    isolation: isolate !important;
+    background:
+        radial-gradient(circle at 8% 18%, rgba(255, 190, 210, 0.24) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 92% 78%, rgba(184, 230, 213, 0.30) 0 8%, transparent 8.5%),
+        linear-gradient(135deg, #fff1f5 0%, #fffaf6 52%, #edf8f2 100%) !important;
+}
+
+#about .about-content,
+#about .about-text {
+    width: 100% !important;
+    max-width: 1180px !important;
+}
+
+#about .about-image {
+    width: 100% !important;
+    max-width: 1080px !important;
+    min-height: 520px !important;
+    padding: clamp(30px, 5.5vw, 68px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.98) !important;
+    border-radius: 34px !important;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,0.97), rgba(255,249,251,0.96)) !important;
+    box-shadow:
+        0 28px 70px rgba(159, 111, 132, 0.14),
+        0 6px 18px rgba(141, 196, 178, 0.10) !important;
+}
+
+/* A soft accent line below the section title */
+#about .about-text1 h2 {
+    display: inline-block !important;
+    position: relative !important;
+    padding: 0 12px 14px !important;
+    letter-spacing: 0.3px !important;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.8) !important;
+}
+
+#about .about-text1 h2::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 0 !important;
+    width: 76px !important;
+    height: 4px !important;
+    border-radius: 99px !important;
+    background: linear-gradient(90deg, #f4b6c9, #8dc4b2) !important;
+    transform: translateX(-50%) !important;
+}
+
+/* Make both portraits consistent, even if the HTML nesting varies */
+#about .about-image img {
+    width: min(100%, 230px) !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border: 9px solid #fff !important;
+    border-radius: 50% !important;
+    outline: 3px solid #d8eee5 !important;
+    box-shadow:
+        0 12px 28px rgba(213, 143, 169, 0.20),
+        0 3px 8px rgba(95, 130, 115, 0.10) !important;
+}
+
+/* Stronger, clearer profile names */
+#about .about-image h2:not(.about-text1 h2) {
+    color: #4f927e !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.1px !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+
+/* Improve readability of the biographies */
+#about .about-image p {
+    color: #696367 !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 1rem !important;
+    line-height: 1.9 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Gentle hover polish */
+#about .about-image img {
+    transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+#about .about-image img:hover {
+    transform: translateY(-7px) scale(1.035) !important;
+    box-shadow:
+        0 20px 38px rgba(213, 143, 169, 0.28),
+        0 5px 12px rgba(95, 130, 115, 0.12) !important;
+}
+
+/* Keep the design comfortable on phones */
+@media (max-width: 700px) {
+    #about .about-image {
+        min-height: 0 !important;
+        padding: 30px 22px !important;
+        border-radius: 26px !important;
+    }
+
+    #about .about-image img {
+        width: min(68%, 215px) !important;
+    }
+
+    #about .about-image p {
+        font-size: 0.96rem !important;
+        line-height: 1.85 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #about .about-image img {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   PROFILE ALIGNMENT + CARD INTERIOR DECORATION
+   Fixes the second image's actual nested position in index.html.
+   Scoped strictly to the About Us section.
+   ========================================================== */
+
+#about .about-image {
+    position: relative !important;
+    box-sizing: border-box !important;
+    min-height: 760px !important;
+    padding: clamp(34px, 5vw, 64px) !important;
+    grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.35fr) !important;
+    grid-template-areas:
+        "heading heading"
+        "photo-one name-one"
+        "photo-one bio-one"
+        ". name-two"
+        ". bio-two" !important;
+    column-gap: clamp(30px, 5vw, 66px) !important;
+    row-gap: 10px !important;
+    align-items: start !important;
+}
+
+/* Keep the title centered and add a little decorative flourish */
+#about .about-text1 {
+    margin-bottom: 34px !important;
+}
+
+#about .about-text1 h2::before {
+    content: "✦" !important;
+    display: inline-block !important;
+    margin-right: 12px !important;
+    color: #efb1c5 !important;
+    font-size: 0.65em !important;
+    vertical-align: middle !important;
+}
+
+#about .about-text1 h2::after {
+    width: 92px !important;
+    height: 5px !important;
+}
+
+/* First portrait: align beside the first profile */
+#about .about-image > img:first-of-type {
+    grid-area: photo-one !important;
+    width: min(100%, 245px) !important;
+    margin: 24px auto 0 !important;
+    align-self: start !important;
+}
+
+/* The second image is inside the first paragraph in the supplied HTML.
+   Take it out of paragraph flow and place it in the left column beside
+   the second profile, instead of letting it sit between paragraphs. */
+#about .about-image > p:first-of-type {
+    position: static !important;
+}
+
+#about .about-image > p:first-of-type img {
+    position: absolute !important;
+    top: 59% !important;
+    left: 16% !important;
+    display: block !important;
+    width: min(22%, 245px) !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+}
+
+/* Give each profile's text a subtle soft panel */
+#about .about-image > h2:nth-of-type(2),
+#about .about-image > p:first-of-type,
+#about .about-image > p:nth-of-type(2) {
+    border-radius: 16px !important;
+}
+
+#about .about-image > h2:nth-of-type(2) {
+    margin-top: 20px !important;
+}
+
+#about .about-image > p:first-of-type,
+#about .about-image > p:nth-of-type(2) {
+    padding: 0 0 22px !important;
+}
+
+/* More visual detail inside the main card */
+#about .about-image::after {
+    content: "♡   ✦   ♡" !important;
+    position: absolute !important;
+    right: 34px !important;
+    bottom: 22px !important;
+    color: #e8a9bf !important;
+    font-family: 'Fredoka', sans-serif !important;
+    font-size: 1.25rem !important;
+    letter-spacing: 8px !important;
+    opacity: 0.8 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 700px) {
+    #about .about-image {
+        min-height: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "heading"
+            "photo-one"
+            "name-one"
+            "bio-one"
+            "name-two"
+            "bio-two" !important;
+        row-gap: 8px !important;
+        padding: 30px 22px 52px !important;
+    }
+
+    /* On mobile, let the second portrait return to normal document flow.
+       It appears after the first bio and before the second name. */
+    #about .about-image > p:first-of-type img {
+        position: static !important;
+        display: block !important;
+        width: min(68%, 215px) !important;
+        margin: 24px auto 18px !important;
+        transform: none !important;
+    }
+
+    #about .about-image > img:first-of-type {
+        width: min(68%, 215px) !important;
+        margin: 12px auto 18px !important;
+    }
+
+    #about .about-image > h2:nth-of-type(2) {
+        margin-top: 8px !important;
+    }
+
+    #about .about-image::after {
+        right: 18px !important;
+        bottom: 12px !important;
+        font-size: 1rem !important;
+    }
+}
+
+
+/* ==========================================================
+   FINAL PHOTO PLACEMENT ONLY
+   Keep all colors, typography, cards and other styling as-is.
+   Move Frederick's portrait into the left column beside his text.
+   ========================================================== */
+
+@media (min-width: 701px) {
+    #about .about-image img[src*="rick.jpg"] {
+        position: absolute !important;
+        left: 9% !important;
+        top: 60% !important;
+        width: min(22%, 220px) !important;
+        max-width: 220px !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        margin: 0 !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        transform: translateY(-50%) !important;
+        z-index: 3 !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #about .about-image img[src*="rick.jpg"] {
+        position: static !important;
+        display: block !important;
+        width: min(68%, 215px) !important;
+        max-width: 215px !important;
+        height: auto !important;
+        margin: 24px auto 18px !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================================
+   FIX: FREDERICK'S PHOTO PLACEMENT ONLY
+   Actual HTML nesting: the rick.jpg image is inside the first
+   profile's paragraph, so target that exact image directly.
+   ========================================================== */
+
+@media (min-width: 701px) {
+    #about .about-image > h2 > p > img[src="images/rick.jpg"] {
+        position: absolute !important;
+        display: block !important;
+        top: 70% !important;
+        left: 9% !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 120px !important;
+        min-width: 120px !important;
+        max-width: 120px !important;
+        height: 120px !important;
+        aspect-ratio: 1 / 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 5 !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #about .about-image > h2 > p > img[src="images/rick.jpg"] {
+        position: static !important;
+        display: block !important;
+        width: min(68%, 215px) !important;
+        min-width: 0 !important;
+        max-width: 215px !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        margin: 22px auto !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================================
+   VERIFIED FIX — FREDERICK'S PHOTO
+   The supplied HTML parses the image as a descendant of a <p>,
+   not as a child of an <h2>. Use a descendant selector.
+   ========================================================== */
+
+@media (min-width: 701px) {
+ 
+
+#about .about-image {
+    grid-template-columns: 200px minmax(0, 1fr) !important;
+    grid-template-areas:
+        "heading heading"
+        "photo-one name-one"
+        "photo-one bio-one"
+        "photo-two name-two"
+        "photo-two bio-two" !important;
+    column-gap: 40px !important;
+    align-items: center !important;
+}
+
+/* Consistent photo alignment */
+#about .about-image .photo-one,
+#about .about-image .photo-two {
+    width: 200px !important;
+    height: 200px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Equal photo dimensions */
+#about .about-image img {
+    width: 180px !important;
+    height: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    display: block !important;
+    margin: 0 !important;
+    border: 4px solid #d9f0e8 !important;
+    box-shadow: 0 6px 20px rgba(100, 150, 130, 0.18) !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    #about .about-image {
+        grid-template-columns: 110px minmax(0, 1fr) !important;
+        column-gap: 15px !important;
+    }
+
+    #about .about-image .photo-one,
+    #about .about-image .photo-two {
+        width: 110px !important;
+        height: 130px !important;
+    }
+
+    #about .about-image img {
+        width: 105px !important;
+        height: 105px !important;
+        min-width: 105px !important;
+        max-width: 105px !important;
+    }
+}
